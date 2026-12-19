@@ -1,0 +1,57 @@
+# Apache (Hostinger). Se copia a la raíz del sitio con el build (dist/.htaccess).
+
+Options -Indexes
+AddDefaultCharset utf-8
+AddType image/svg+xml .svg
+AddType font/woff2 .woff2
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Forzar HTTPS (Hostinger instala el certificado; descomentar cuando el dominio ya responda por https).
+  # RewriteCond %{HTTPS} !=on
+  # RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # Archivos y carpetas reales (assets, api/contact.php, robots.txt…) se sirven tal cual.
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # /api/* inexistente: 404 real, no la página de la aplicación.
+  RewriteRule ^api/ - [R=404,L]
+
+  # Resto de rutas (/projects/kyzent…): la aplicación React decide (incluida su página 404).
+  RewriteRule ^ index.html [L]
+</IfModule>
+
+# Nunca servir archivos de configuración ni ocultos.
+<FilesMatch "(^\.|\.config\.php$|\.example\.php$)">
+  Require all denied
+</FilesMatch>
+
+# ---------- Compresión ----------
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript application/json application/xml image/svg+xml
+</IfModule>
+
+# ---------- Caché ----------
+<IfModule mod_headers.c>
+  # Archivos con hash en el nombre (/assets/*): nunca cambian, caché de un año.
+  <FilesMatch "^.+-[A-Za-z0-9_-]{8}\.(js|css|woff2|png|jpe?g|webp|avif|svg|glb)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  # index.html siempre se revalida para que un despliegue nuevo se vea al instante.
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+
+  # ---------- Seguridad (mismos valores que vite/security-headers.ts) ----------
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+  Header always set X-Frame-Options "DENY"
+  # HSTS: activar solo cuando HTTPS funcione en el dominio (y el subdominio www si se usa).
+  # Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+</IfModule>
