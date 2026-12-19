@@ -1,0 +1,89 @@
+<!doctype html>
+<!--
+  Fuente de public/og-image.png (1200×630, vista previa al compartir el enlace).
+  Regenerar: npm run og   (usa Microsoft Edge en modo headless; ver scripts/og/render.ps1)
+-->
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      @font-face {
+        font-family: 'Bricolage';
+        src: url('../../node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-standard-normal.woff2') format('woff2');
+        font-weight: 200 800;
+        font-stretch: 75% 100%;
+      }
+      @font-face {
+        font-family: 'Manrope';
+        src: url('../../node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2') format('woff2');
+        font-weight: 200 800;
+      }
+      * { margin: 0; box-sizing: border-box; }
+      html, body { width: 1200px; height: 630px; overflow: hidden; background: #08090d; }
+      body {
+        position: relative;
+        padding: 64px 72px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        color: #f5f5f7;
+        font-family: 'Manrope', sans-serif;
+      }
+      .glow {
+        position: absolute;
+        width: 900px; height: 900px; right: -260px; top: -380px;
+        border-radius: 50%;
+        background: radial-gradient(closest-side, rgb(139 92 246 / 0.34), rgb(86 133 255 / 0.12) 55%, transparent 75%);
+      }
+      .grid {
+        position: absolute; inset: 0;
+        background-image: linear-gradient(rgb(255 255 255 / 0.04) 1px, transparent 1px),
+          linear-gradient(90deg, rgb(255 255 255 / 0.04) 1px, transparent 1px);
+        background-size: 56px 56px;
+        mask-image: radial-gradient(ellipse at 80% 10%, black, transparent 65%);
+      }
+      header, main { position: relative; }
+      header { display: flex; align-items: center; justify-content: space-between; }
+      header svg { width: 64px; height: 64px; }
+      header span { font-size: 22px; color: #a1a1aa; }
+      h1 {
+        font-family: 'Bricolage', sans-serif;
+        font-weight: 600;
+        font-stretch: 88%;
+        font-size: 148px;
+        line-height: 0.92;
+        letter-spacing: -0.028em;
+        max-width: 9ch;
+      }
+      .rule { height: 1px; background: rgb(255 255 255 / 0.12); margin: 40px 0 28px; }
+      .meta { display: flex; justify-content: space-between; align-items: baseline; font-size: 28px; }
+      .meta p:first-child { font-family: 'Bricolage', sans-serif; font-weight: 500; white-space: nowrap; }
+      .meta p:last-child { color: #a1a1aa; font-size: 22px; white-space: nowrap; }
+    </style>
+  </head>
+  <body>
+    <div class="glow"></div>
+    <div class="grid"></div>
+    <header>
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#8B5CF6" />
+            <stop offset="1" stop-color="#5685FF" />
+          </linearGradient>
+        </defs>
+        <rect width="64" height="64" rx="14" fill="#171920" />
+        <path d="M18 16v32h14" fill="none" stroke="#F5F5F7" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M36 48V16h6a8 8 0 0 1 0 16h-6" fill="none" stroke="url(#g)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <span>Portafolio</span>
+    </header>
+    <main>
+      <h1>Luis Felipe Peña</h1>
+      <div class="rule"></div>
+      <div class="meta">
+        <p>Software Developer &amp; Digital Solutions Creator</p>
+      </div>
+    </main>
+  </body>
+</html>

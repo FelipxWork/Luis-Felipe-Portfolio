@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Luis Felipe Peña — Software Developer & Digital Solutions Creator</title>
+    <meta
+      name="description"
+      content="Portafolio de Luis Felipe Peña Liberato: desarrollo de aplicaciones web, sistemas administrativos, automatización y soluciones digitales."
+    />
+    <meta name="theme-color" content="#08090D" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Fuentes del primer pintado (subconjunto latino): precargadas para evitar el salto de texto (CLS). -->
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="/node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-standard-normal.woff2"
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="/node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2"
+    />
+
+    <!--
+      Open Graph. canonical, og:url y og:image absolutas + JSON-LD los inserta vite/seo-plugin.ts
+      en la build (las URL absolutas solo si VITE_SITE_URL está definida).
+    -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Luis Felipe Peña — Software Developer" />
+    <meta
+      property="og:description"
+      content="Construyo soluciones digitales que transforman ideas en experiencias y sistemas reales."
+    />
+    <meta property="og:locale" content="es_CO" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <noscript>Este sitio necesita JavaScript. / This site requires JavaScript.</noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
